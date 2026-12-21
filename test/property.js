@@ -81,29 +81,35 @@ const optionsSpec = fc.oneof(
 )
 
 const piece = fc.constantFrom('', '-', '+', '1', '0', '12', '.', '.5', ' ', '  ', 'e3', 'x', 'abc', '\t', ...UNITS)
+// Signs, numbers and units, as lists: the random strings pick from them, and
+// the "every sign, number and unit" test goes through all of them.
+const SIGNS = ['', ' ', '-', '+', '--']
+const NUMBERS = [
+  '0',
+  '1',
+  '1.5',
+  '12',
+  '1024',
+  '9007199254740993',
+  '.5',
+  '1.',
+  '00',
+  '',
+  '1.0009',
+  '2.9999',
+  '0.001',
+  '0.0001',
+  '3.14159'
+]
+const PARSE_UNITS = ['', ...UNITS, 'k', 'b ', 'kbb', 'xb']
+
 const parseString = fc.oneof(
   fc
     .tuple(
-      fc.constantFrom('', ' ', '-', '+', '--'),
-      fc.constantFrom(
-        '0',
-        '1',
-        '1.5',
-        '12',
-        '1024',
-        '9007199254740993',
-        '.5',
-        '1.',
-        '00',
-        '',
-        '1.0009',
-        '2.9999',
-        '0.001',
-        '0.0001',
-        '3.14159'
-      ),
+      fc.constantFrom(...SIGNS),
+      fc.constantFrom(...NUMBERS),
       fc.constantFrom('', ' ', '  ', '\t'),
-      fc.constantFrom('', ...UNITS, 'k', 'b ', 'kbb', 'xb'),
+      fc.constantFrom(...PARSE_UNITS),
       fc.constantFrom('', ' ', 'x')
     )
     .map((parts) => parts.join('')),
@@ -191,6 +197,19 @@ describe('parse(value)', () => {
         same('parse', () => [value])
       })
     )
+  })
+
+  // every listed sign, number and unit together, so that rounding is
+  // checked on fractions of every unit whatever PROPERTY_RUNS is
+  it('parses every sign, number and unit as 3.1.2 does', () => {
+    for (const sign of SIGNS) {
+      for (const n of NUMBERS) {
+        for (const unit of PARSE_UNITS) {
+          for (const space of ['', ' ']) same('parse', () => [sign + n + space + unit])
+        }
+      }
+    }
+    for (const n of [Number.NaN, Number.POSITIVE_INFINITY, -0, 0, 1.5, -1.5, 2 ** 53 + 2]) same('parse', () => [n])
   })
 })
 
