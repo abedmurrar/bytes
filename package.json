@@ -1,42 +1,32 @@
 {
   "name": "bytes",
+  "version": "3.1.3-fork.0",
   "description": "Utility to parse a string bytes to bytes and vice-versa",
-  "version": "3.1.2",
-  "author": "TJ Holowaychuk <tj@vision-media.ca> (http://tjholowaychuk.com)",
-  "contributors": [
-    "Jed Watson <jed.watson@me.com>",
-    "Théo FIDRY <theo.fidry@gmail.com>"
-  ],
+  "keywords": ["byte", "bytes", "utility", "parse", "parser", "convert", "converter"],
+  "repository": "abedmurrar/bytes",
   "license": "MIT",
-  "keywords": [
-    "byte",
-    "bytes",
-    "utility",
-    "parse",
-    "parser",
-    "convert",
-    "converter"
-  ],
-  "repository": "visionmedia/bytes.js",
-  "devDependencies": {
-    "eslint": "7.32.0",
-    "eslint-plugin-markdown": "2.2.1",
-    "mocha": "9.2.0",
-    "nyc": "15.1.0"
-  },
-  "files": [
-    "History.md",
-    "LICENSE",
-    "Readme.md",
-    "index.js"
-  ],
-  "engines": {
-    "node": ">= 0.8"
-  },
+  "author": "TJ Holowaychuk <tj@vision-media.ca> (http://tjholowaychuk.com)",
+  "contributors": ["Jed Watson <jed.watson@me.com>", "Théo FIDRY <theo.fidry@gmail.com>"],
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["History.md", "LICENSE", "Readme.md", "index.js", "index.d.ts"],
   "scripts": {
-    "lint": "eslint .",
-    "test": "mocha --check-leaks --reporter spec",
-    "test-ci": "nyc --reporter=lcov --reporter=text npm test",
-    "test-cov": "nyc --reporter=html --reporter=text npm test"
+    "build": "tsc -p tsconfig.json",
+    "bench": "npm run build && node benchmark/index.js",
+    "lint": "biome ci .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json",
+    "test": "npm run build && node --test test/byte-format.js test/byte-parse.js test/bytes.js test/property.js",
+    "test-ci": "npm run build && node --test --experimental-test-coverage --test-coverage-include=index.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/byte-format.js test/byte-parse.js test/bytes.js test/property.js"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "@types/node": "^22.20.5",
+    "bytes-3.1.2": "npm:bytes@3.1.2",
+    "fast-check": "^4.10.2",
+    "tinybench": "^5.1.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">= 22"
   }
 }

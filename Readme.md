@@ -7,6 +7,24 @@
 
 Utility to parse a string bytes (ex: `1TB`) to bytes (`1099511627776`) and vice-versa.
 
+## This fork
+
+This is [abedmurrar/bytes](https://github.com/abedmurrar/bytes), a fork of
+[visionmedia/bytes.js](https://github.com/visionmedia/bytes.js) used by
+[abedmurrar/express](https://github.com/abedmurrar/express). The `3.x` branch
+gives exactly the result bytes 3.1.2 gives, for every input, throws the same
+errors, and reads the options in the same order (a property test checks it
+against the npm package). It differs only in how it is built:
+
+  * strict TypeScript in `src/`, compiled to CommonJS, with types in the
+    shape of `@types/bytes` 3.1.5
+  * Node.js 22 or newer, and no dependencies
+  * tests on `node:test`, with 100% coverage, and a benchmark against 3.1.2
+
+`master` mirrors upstream.
+
+It is not published to npm: abedmurrar/express vendors it.
+
 ## Installation
 
 This is a [Node.js](https://nodejs.org/en/) module available through the

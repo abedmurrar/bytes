@@ -1,3 +1,25 @@
+3.1.3-fork.0 / unreleased
+=========================
+
+  * Fork of bytes 3.1.2 (visionmedia/bytes.js, by TJ Holowaychuk, Jed
+    Watson, Théo Fidry and contributors) at abedmurrar/bytes, with the same
+    results, the same errors and the same option reads
+  * Strict TypeScript in `src/`, compiled by tsc to CommonJS `index.js`
+    (`module.exports` is the `bytes` function with `format` and `parse`, as
+    in 3.1.2, with no `__esModule` marker), and a hand-written `index.d.ts`
+    in the shape of `@types/bytes` 3.1.5
+  * As in 3.1.2, units are looked up on a plain object (so `constructor`
+    finds Object.prototype's), a function as `thousandsSeparator` is a
+    replacer, and nothing is read from falsy options such as 0
+  * `var` is `const` and `let`; `isNaN` is `Number.isNaN` and `parseInt`,
+    `parseFloat` are `Number.parseInt` and `Number.parseFloat` (their
+    arguments are always numbers and strings there)
+  * Requires Node.js 22 or newer
+  * Tests: 3.1.2's mocha suite on `node:test`, plus a property test against
+    bytes 3.1.2
+  * CI: Node.js 22, 24 and 26 on Linux and Windows, 100% coverage, lint,
+    types, and a tinybench benchmark against 3.1.2
+
 3.1.2 / 2022-01-27
 ==================
 
